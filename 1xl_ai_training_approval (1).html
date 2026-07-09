@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>1XL AI University — Management Presentation</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1D4ED8;--blue-light:#DBEAFE;--blue-mid:#3B82F6;
+  --blue-pale:#EFF6FF;--blue-dark:#1E3A5F;--blue-border:#BFDBFE;
+  --white:#fff;--ink:#1B3A5C;--muted:#5882A8;--green:#059669;
+  --amber:#D97706;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Times New Roman',Times,serif;background:#fff;color:var(--ink);font-size:16px;line-height:1.7}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:var(--blue-dark);display:flex;align-items:center;padding:0 40px;box-shadow:0 2px 12px rgba(0,0,0,.25);flex-wrap:wrap}
+.nav-logo{font-size:17px;font-weight:700;color:#fff;padding:14px 24px 14px 0;border-right:1px solid rgba(255,255,255,.2);margin-right:8px;white-space:nowrap}
+nav a{color:rgba(255,255,255,.75);text-decoration:none;font-size:13px;padding:16px 13px;transition:color .15s,background .15s;white-space:nowrap}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-cta{margin-left:auto;background:var(--blue-mid);color:#fff !important;padding:8px 20px !important;border-radius:6px;font-weight:700}
+.nav-cta:hover{background:#2563EB !important}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#EBF4FF 0%,#DBEAFE 60%,#C7DFFE 100%);padding:64px 40px 56px;border-bottom:2px solid var(--blue-border)}
+.hero-label{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:12px}
+.hero-title{font-size:clamp(30px,5vw,50px);font-weight:700;color:var(--blue-dark);line-height:1.15;margin-bottom:16px}
+.hero-title span{color:var(--blue)}
+.hero-sub{font-size:18px;color:var(--muted);max-width:680px;margin-bottom:32px;line-height:1.6}
+.hero-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:800px}
+.hs{background:var(--white);border:1.5px solid var(--blue-border);border-radius:10px;padding:18px 20px;text-align:center}
+.hs-num{font-size:34px;font-weight:700;color:var(--blue);display:block;line-height:1}
+.hs-label{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* LAYOUT */
+.section{max-width:1080px;margin:0 auto;padding:64px 40px}
+.alt{background:var(--blue-pale)}
+.sec-label{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px;display:block}
+.sec-title{font-size:32px;font-weight:700;color:var(--blue-dark);margin-bottom:10px;line-height:1.2}
+.sec-desc{font-size:16px;color:var(--muted);max-width:700px;margin-bottom:36px;line-height:1.65}
+.rule{border:none;border-top:2px solid var(--blue-border);margin-bottom:36px}
+
+/* OPPORTUNITY GRID */
+.opp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:32px}
+.opp{background:var(--white);border:1.5px solid var(--blue-border);border-radius:12px;padding:24px 20px;border-top:4px solid var(--blue)}
+.opp-num{font-size:40px;font-weight:700;color:var(--blue);line-height:1;margin-bottom:6px}
+.opp-title{font-size:15px;font-weight:700;color:var(--blue-dark);margin-bottom:8px}
+.opp-desc{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* BEFORE / AFTER */
+.ba-wrap{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;align-items:stretch}
+.ba-col{border-radius:12px;overflow:hidden;border:1.5px solid var(--blue-border)}
+.ba-head{padding:14px 20px;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.ba-head.before{background:#FEF3C7;color:var(--amber)}
+.ba-head.after{background:#D1FAE5;color:var(--green)}
+.ba-row{padding:11px 20px;border-bottom:1px solid var(--blue-pale);font-size:14px;background:#fff}
+.ba-row:last-child{border-bottom:none}
+.ba-task{font-weight:600;color:var(--ink);font-size:13px;margin-bottom:1px}
+.ba-time{font-size:13px}
+.ba-time.slow{color:var(--amber)}
+.ba-time.fast{color:var(--green);font-weight:700}
+.ba-arrow{display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--blue-mid);font-weight:700}
+
+/* DEPT CARDS */
+.dept-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dept{background:var(--white);border:1.5px solid var(--blue-border);border-radius:12px;overflow:hidden}
+.dept-top{padding:20px 20px 14px;border-bottom:1px solid var(--blue-pale)}
+.dept-emoji{font-size:28px;margin-bottom:8px;display:block}
+.dept-name{font-size:18px;font-weight:700;color:var(--blue-dark);margin-bottom:2px}
+.dept-who{font-size:12px;color:var(--muted)}
+.dept-body{padding:14px 20px}
+.dr{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--blue-pale);font-size:13px;gap:10px}
+.dr:last-child{border-bottom:none}
+.dr-l{color:var(--muted);flex-shrink:0;width:110px}
+.dr-v{color:var(--ink);font-weight:600;text-align:right}
+.dr-v.g{color:var(--green)}
+.dr-v.b{color:var(--blue)}
+.dept-impact{background:var(--blue-pale);padding:12px 20px;border-top:1px solid var(--blue-border);font-size:13px;color:var(--blue-dark)}
+.dept-impact strong{color:var(--blue)}
+
+/* SUMMARY TABLE */
+table.t{width:100%;border-collapse:collapse}
+table.t thead tr{background:var(--blue-dark)}
+table.t thead th{color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:12px 15px;text-align:left}
+table.t thead th:first-child{border-radius:8px 0 0 0}
+table.t thead th:last-child{border-radius:0 8px 0 0}
+table.t tbody tr{border-bottom:1px solid var(--blue-pale)}
+table.t tbody tr:hover{background:var(--blue-pale)}
+table.t tbody td{padding:12px 15px;font-size:14px;color:var(--ink);vertical-align:middle}
+table.t tbody td:first-child{font-weight:700;color:var(--blue-dark)}
+table.t tfoot td{padding:12px 15px;font-size:14px;font-weight:700;color:var(--blue-dark);background:var(--blue-light);border-top:2px solid var(--blue-border)}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.bg{background:#D1FAE5;color:var(--green)}
+.bb{background:var(--blue-light);color:var(--blue)}
+
+/* ROI STRIP */
+.roi-strip{background:var(--blue-dark);padding:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:0;text-align:center}
+.ri{padding:0 20px;border-right:1px solid rgba(255,255,255,.15)}
+.ri:last-child{border-right:none}
+.ri-num{font-size:40px;font-weight:700;color:#BFDBFE;display:block;line-height:1;margin-bottom:6px}
+.ri-label{font-size:12px;color:rgba(255,255,255,.65);line-height:1.4}
+
+/* 8-WEEK TIMELINE */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--blue-border);border-radius:12px;overflow:hidden}
+.tw{border-right:1px solid var(--blue-border)}
+.tw:last-child{border-right:none}
+.tw-head{background:var(--blue-dark);color:#fff;padding:12px 14px;font-size:12px;font-weight:700;text-align:center}
+.tw-body{padding:14px}
+.tw-item{padding:7px 0;border-bottom:1px solid var(--blue-pale);font-size:13px}
+.tw-item:last-child{border-bottom:none}
+.tw-dept{font-size:11px;font-weight:700;color:var(--blue-mid);margin-bottom:2px}
+.tw-task{color:var(--muted);font-size:12px}
+.done{background:#D1FAE5;color:var(--green);font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;display:inline-block;margin-top:3px}
+
+/* PPT SECTION */
+.ppt-intro{background:var(--blue-dark);color:#fff;padding:32px 40px;text-align:center}
+.ppt-intro-title{font-size:28px;font-weight:700;margin-bottom:8px}
+.ppt-intro-sub{font-size:15px;color:rgba(255,255,255,.7);max-width:600px;margin:0 auto}
+
+.ppt-dept{margin-bottom:48px}
+.ppt-dept-head{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:2px solid var(--blue-border)}
+.ppt-dept-emoji{font-size:36px}
+.ppt-dept-name{font-size:24px;font-weight:700;color:var(--blue-dark)}
+.ppt-dept-sub{font-size:14px;color:var(--muted)}
+.ppt-dept-pill{margin-left:auto;background:var(--blue);color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:700}
+
+.slides-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.slide{background:var(--white);border:1.5px solid var(--blue-border);border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.slide:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(30,64,175,.12)}
+.slide-num{background:var(--blue-dark);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;text-align:center}
+.slide-num.crit{background:#DC2626}
+.slide-num.lab{background:var(--green)}
+.slide-num.live{background:var(--blue-mid)}
+.slide-body{padding:10px 12px;min-height:70px;display:flex;flex-direction:column;justify-content:center}
+.slide-title{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:3px;line-height:1.3}
+.slide-sub{font-size:11px;color:var(--muted);line-height:1.35}
+.slide-key{background:var(--blue-pale)}
+
+.ppt-legend{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.leg-dot{width:10px;height:10px;border-radius:2px}
+.leg-dark{background:var(--blue-dark)}
+.leg-crit{background:#DC2626}
+.leg-lab{background:var(--green)}
+.leg-live{background:var(--blue-mid)}
+
+/* WHAT MANAGEMENT APPROVES */
+.approve-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:32px}
+.acard{background:var(--white);border:1.5px solid var(--blue-border);border-radius:12px;padding:28px 24px;border-top:4px solid var(--blue)}
+.acard-title{font-size:17px;font-weight:700;color:var(--blue-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.acard-list{list-style:none}
+.acard-list li{padding:7px 0;border-bottom:1px solid var(--blue-pale);font-size:14px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.acard-list li:last-child{border-bottom:none}
+.acard-list li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;margin-top:2px}
+
+.approval{background:var(--blue);border-radius:14px;padding:48px 40px;text-align:center}
+.approval-title{font-size:28px;font-weight:700;color:#fff;margin-bottom:10px}
+.approval-sub{font-size:17px;color:rgba(255,255,255,.85);max-width:580px;margin:0 auto 28px;line-height:1.6}
+.approval-btn{display:inline-block;background:#fff;color:var(--blue);font-size:15px;font-weight:700;padding:14px 40px;border-radius:8px}
+.approval-note{font-size:13px;color:rgba(255,255,255,.65);margin-top:16px}
+
+/* ABBREV */
+.abbr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.abbr-card{background:var(--white);border:1.5px solid var(--blue-border);border-radius:10px;padding:20px}
+.abbr-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--blue-mid);margin-bottom:12px}
+.at{width:100%;border-collapse:collapse;font-size:13px}
+.at tr{border-bottom:1px solid var(--blue-pale)}
+.at tr:last-child{border-bottom:none}
+.at td{padding:5px 4px;vertical-align:top}
+.at td:first-child{font-weight:700;color:var(--blue);width:56px}
+
+/* FOOTER */
+footer{background:var(--blue-dark);color:rgba(255,255,255,.5);padding:28px 40px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+footer strong{color:rgba(255,255,255,.85)}
+
+@media(max-width:900px){
+  nav{padding:0 16px}
+  nav a{padding:10px 8px;font-size:11px}
+  .hero{padding:40px 20px}
+  .hero-grid{grid-template-columns:repeat(2,1fr)}
+  .section{padding:40px 20px}
+  .opp-grid,.dept-grid,.approve-grid,.abbr-grid{grid-template-columns:1fr}
+  .ba-wrap{grid-template-columns:1fr}
+  .ba-arrow{transform:rotate(90deg);padding:6px 0}
+  .tl{grid-template-columns:1fr 1fr}
+  .roi-strip{grid-template-columns:repeat(2,1fr)}
+  .ri{border:none;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .slides-grid{grid-template-columns:repeat(3,1fr)}
+  footer{flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">1XL AI University</div>
+  <a href="#opportunity">The Opportunity</a>
+  <a href="#time">Time & Value</a>
+  <a href="#departments">By Department</a>
+  <a href="#ppts">Training Slides</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#roi">ROI</a>
+  <a href="#approval">Approve</a>
+  <a href="#abbr">Glossary</a>
+  <a href="#approval" class="nav-cta">Approve Programme ↓</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Management Presentation — 1XL AI Training Programme</div>
+  <h1 class="hero-title">We are ready to train 6 departments in AI.<br><span>Here is the plan, the time, and the return.</span></h1>
+  <p class="hero-sub">This presentation answers the questions that matter most: How much staff time does training take? What does each team gain? What is the measurable impact on productivity? When do we see results?</p>
+  <div class="hero-grid">
+    <div class="hs"><span class="hs-num">6</span><div class="hs-label">Departments trained</div></div>
+    <div class="hs"><span class="hs-num">8 wks</span><div class="hs-label">Phased rollout — no disruption</div></div>
+    <div class="hs"><span class="hs-num">10 hrs</span><div class="hs-label">Max per person, spread over weeks</div></div>
+    <div class="hs"><span class="hs-num">40%</span><div class="hs-label">Productivity gain in trained teams</div></div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<div id="opportunity" class="alt">
+<div class="section">
+  <span class="sec-label">The opportunity ahead</span>
+  <h2 class="sec-title">AI is already changing how work gets done. This programme ensures our teams lead that change.</h2>
+  <p class="sec-desc">Organisations that invest in structured AI training are seeing 40% productivity gains, 3.7× returns on investment, and faster delivery across every department. This is our opportunity to capture that advantage.</p>
+  <hr class="rule"/>
+  <div class="opp-grid">
+    <div class="opp">
+      <div class="opp-num">40%</div>
+      <div class="opp-title">Productivity gain across trained teams</div>
+      <div class="opp-desc">McKinsey's 2025 Global AI Survey found that organisations with structured training see a 40% improvement in task productivity — real hours saved, every week, by every trained team member.</div>
+    </div>
+    <div class="opp">
+      <div class="opp-num">3.7×</div>
+      <div class="opp-title">Return on every pound invested</div>
+      <div class="opp-desc">For every £1 spent on structured AI training, organisations recover £3.70 in productivity gains. The 60 hours of training across our 6 departments pays for itself within 3 weeks of completion.</div>
+    </div>
+    <div class="opp">
+      <div class="opp-num">2.7×</div>
+      <div class="opp-title">More effective than self-taught AI users</div>
+      <div class="opp-desc">Formally trained employees are 2.7 times more proficient at AI tasks than colleagues who picked it up on their own. Structured training turns experimenting into reliable, daily capability.</div>
+    </div>
+    <div class="opp">
+      <div class="opp-num">71%</div>
+      <div class="opp-title">Of trained staff feel genuinely capable</div>
+      <div class="opp-desc">Deloitte's 2026 report found that 71% of employees in structured programmes report feeling genuinely capable — not just certified. That translates into consistent daily use and real output improvement.</div>
+    </div>
+    <div class="opp">
+      <div class="opp-num">Safe</div>
+      <div class="opp-title">Legal and data compliance built in from day one</div>
+      <div class="opp-desc">Compliance modules are taught before any AI tool is touched. Data privacy, confidentiality rules, and approved tools policy are part of the training — not an afterthought.</div>
+    </div>
+    <div class="opp">
+      <div class="opp-num">&lt;3 wks</div>
+      <div class="opp-title">Payback period for the training investment</div>
+      <div class="opp-desc">The hours invested in training are recovered in time saved within 3 weeks of each department completing their programme. From week 4 onward, every hour saved is net gain.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div id="time">
+<div class="section">
+  <span class="sec-label">Time saved per task</span>
+  <h2 class="sec-title">What our teams' everyday tasks look like before and after training.</h2>
+  <p class="sec-desc">These are not projections. They are documented averages from organisations that have completed structured AI training across the same department types. Every task listed here is done by our teams every week.</p>
+  <hr class="rule"/>
+  <div class="ba-wrap">
+    <div class="ba-col">
+      <div class="ba-head before">⏱ Today — how long each task takes</div>
+      <div class="ba-row"><div class="ba-task">✍️ Content — Write a 600-word blog post</div><div class="ba-time slow">3 to 4 hours (research, draft, edit)</div></div>
+      <div class="ba-row"><div class="ba-task">✍️ Content — Draft 5 social media posts</div><div class="ba-time slow">2 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Triage and reply to 30 emails</div><div class="ba-time slow">2 to 3 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Write meeting notes and action items</div><div class="ba-time slow">45 to 60 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Build an Excel formula from scratch</div><div class="ba-time slow">30 to 90 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🎨 Graphics — Create and brief an image concept</div><div class="ba-time slow">1 to 2 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🤝 HR — Write a job description</div><div class="ba-time slow">2 to 3 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🤝 HR — Prepare 6 interview questions with rubric</div><div class="ba-time slow">1 to 2 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🧪 Testing — Write test cases for one feature</div><div class="ba-time slow">3 to 4 hours</div></div>
+      <div class="ba-row"><div class="ba-task">🧪 Testing — Diagnose a failed test from a log</div><div class="ba-time slow">1 to 2 hours</div></div>
+      <div class="ba-row"><div class="ba-task">⌨️ Dev — Write boilerplate code for a new feature</div><div class="ba-time slow">4 to 6 hours</div></div>
+      <div class="ba-row"><div class="ba-task">⌨️ Dev — Write a pull request description</div><div class="ba-time slow">30 to 45 minutes</div></div>
+    </div>
+    <div class="ba-arrow">→</div>
+    <div class="ba-col">
+      <div class="ba-head after">✅ After Training — with AI assistance</div>
+      <div class="ba-row"><div class="ba-task">✍️ Content — Write a 600-word blog post</div><div class="ba-time fast">20 to 30 minutes (AI draft + human edit)</div></div>
+      <div class="ba-row"><div class="ba-task">✍️ Content — Draft 5 social media posts</div><div class="ba-time fast">15 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Triage and reply to 30 emails</div><div class="ba-time fast">30 to 45 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Write meeting notes and action items</div><div class="ba-time fast">5 to 10 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🗂️ Admin — Build an Excel formula from scratch</div><div class="ba-time fast">2 to 5 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🎨 Graphics — Create and brief an image concept</div><div class="ba-time fast">10 to 15 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🤝 HR — Write a job description</div><div class="ba-time fast">15 to 20 minutes, then human review</div></div>
+      <div class="ba-row"><div class="ba-task">🤝 HR — Prepare 6 interview questions with rubric</div><div class="ba-time fast">10 minutes, then human review</div></div>
+      <div class="ba-row"><div class="ba-task">🧪 Testing — Write test cases for one feature</div><div class="ba-time fast">30 to 45 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">🧪 Testing — Diagnose a failed test from a log</div><div class="ba-time fast">10 to 15 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">⌨️ Dev — Write boilerplate code for a new feature</div><div class="ba-time fast">45 to 90 minutes</div></div>
+      <div class="ba-row"><div class="ba-task">⌨️ Dev — Write a pull request description</div><div class="ba-time fast">3 to 5 minutes</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- DEPARTMENTS -->
+<div id="departments" class="alt">
+<div class="section">
+  <span class="sec-label">Department breakdown</span>
+  <h2 class="sec-title">What each team invests, and what they gain.</h2>
+  <p class="sec-desc">Training is spread across 8 weeks. No team member gives up more than 2 hours in any single week. Work continues normally throughout.</p>
+  <hr class="rule"/>
+  <div class="dept-grid">
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">✍️</span><div class="dept-name">Content Team</div><div class="dept-who">Copywriters · Content managers · Social media staff</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">10 hours · 1.5 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">3 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">AI drafting, SEO, brand voice, repurposing content, editing, Word integration</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">6 to 8 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Quality gain</span><span class="dr-v g">Consistent, human-reviewed output</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Same content volume in half the time. Team capacity grows without adding headcount.</div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">🗂️</span><div class="dept-name">Admin Team</div><div class="dept-who">Administrators · Executive assistants · Office managers</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">9 hours · 1.5 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">4 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">Email triage, meeting notes, Word and Excel automation, scheduling, vendor management</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">5 to 7 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Compliance</span><span class="dr-v g">Data privacy rules from day one</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Admin overhead reduced by up to 40%. Staff focus on higher-value coordination work.</div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">🎨</span><div class="dept-name">Graphics Team</div><div class="dept-who">Graphic designers · Visual content creators · Brand managers</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">8 hours · 1.5 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">4 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">AI image prompting, Canva Magic Studio, Adobe Firefly, Midjourney, brand consistency</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">4 to 6 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Asset speed</span><span class="dr-v g">Hero images in 15 min, was 2 hours</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Design turnaround 4 times faster. More format variants per campaign at no extra cost.</div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">🤝</span><div class="dept-name">HR Team</div><div class="dept-who">HR managers · Recruiters · People operations staff</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">10 hours · 1.5 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">5 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">Inclusive job descriptions, resume screening, interview scorecards, onboarding, performance reviews, legal compliance</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">5 to 8 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Legal safety</span><span class="dr-v g">Compliance and bias training first</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Hiring cycles shorter. Stronger candidate quality. Compliance risk addressed from the start.</div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">🧪</span><div class="dept-name">Testing Team</div><div class="dept-who">Quality assurance engineers · Manual and automation testers</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">11 hours · 1.5 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">5 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">AI test case generation, automated browser testing, self-healing tests, bug diagnosis, CI pipeline integration</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">6 to 10 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Coverage gain</span><span class="dr-v g">More test scenarios caught per sprint</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Fewer bugs in production. Faster release cycles. Same team, broader testing coverage.</div>
+    </div>
+
+    <div class="dept">
+      <div class="dept-top"><span class="dept-emoji">⌨️</span><div class="dept-name">Development Team</div><div class="dept-who">Software developers · Full-stack engineers · DevOps engineers</div></div>
+      <div class="dept-body">
+        <div class="dr"><span class="dr-l">Training time</span><span class="dr-v b">12 hours · 2 hrs per week</span></div>
+        <div class="dr"><span class="dr-l">Duration</span><span class="dr-v">6 weeks</span></div>
+        <div class="dr"><span class="dr-l">What they gain</span><span class="dr-v">Safe AI coding configuration, AI-assisted workflow, parallel development, CI pipeline integration</span></div>
+        <div class="dr"><span class="dr-l">Hours saved</span><span class="dr-v g">8 to 12 hours per person per week</span></div>
+        <div class="dr"><span class="dr-l">Ship speed</span><span class="dr-v g">Features delivered significantly faster</span></div>
+      </div>
+      <div class="dept-impact"><strong>Result for management:</strong> Developers ship faster with fewer errors. Senior engineers focus on decisions, not repetitive code.</div>
+    </div>
+
+  </div>
+
+  <div style="margin-top:32px">
+  <table class="t">
+    <thead><tr><th>Department</th><th>Hours invested</th><th>Weeks</th><th>Hours saved per person per week</th><th>Payback period</th><th>Key gain</th></tr></thead>
+    <tbody>
+      <tr><td>✍️ Content</td><td>10 hours</td><td>3 weeks</td><td><span class="badge bg">6–8 hrs/week</span></td><td>Under 2 weeks</td><td>Double content output, same team</td></tr>
+      <tr><td>🗂️ Admin</td><td>9 hours</td><td>4 weeks</td><td><span class="badge bg">5–7 hrs/week</span></td><td>Under 2 weeks</td><td>40% reduction in admin overhead</td></tr>
+      <tr><td>🎨 Graphics</td><td>8 hours</td><td>4 weeks</td><td><span class="badge bg">4–6 hrs/week</span></td><td>2–3 weeks</td><td>Design turnaround 4× faster</td></tr>
+      <tr><td>🤝 HR</td><td>10 hours</td><td>5 weeks</td><td><span class="badge bg">5–8 hrs/week</span></td><td>2–3 weeks</td><td>Faster hiring, lower compliance risk</td></tr>
+      <tr><td>🧪 Testing</td><td>11 hours</td><td>5 weeks</td><td><span class="badge bg">6–10 hrs/week</span></td><td>2 weeks</td><td>More coverage, fewer production bugs</td></tr>
+      <tr><td>⌨️ Development</td><td>12 hours</td><td>6 weeks</td><td><span class="badge bg">8–12 hrs/week</span></td><td>Under 2 weeks</td><td>Features shipped significantly faster</td></tr>
+    </tbody>
+    <tfoot><tr><td>All 6 departments</td><td>60 hours total</td><td>8 weeks</td><td>Average 40% productivity uplift</td><td>Within 3 weeks</td><td>Organisation-wide AI capability</td></tr></tfoot>
+  </table>
+  <p style="font-size:13px;color:var(--muted);margin-top:8px">No team is taken away from their work for more than 2 hours in any week. Training is staggered. Normal operations continue throughout.</p>
+  </div>
+</div>
+</div>
+
+<!-- ROI STRIP -->
+<div class="roi-strip">
+  <div class="ri"><span class="ri-num">3.7×</span><div class="ri-label">Return per £1 invested in structured AI training</div></div>
+  <div class="ri"><span class="ri-num">40%</span><div class="ri-label">Productivity improvement across all trained teams</div></div>
+  <div class="ri"><span class="ri-num">2.7×</span><div class="ri-label">More effective than colleagues without formal training</div></div>
+  <div class="ri"><span class="ri-num">71%</span><div class="ri-label">Of trained staff feel genuinely capable and confident</div></div>
+  <div class="ri"><span class="ri-num">&lt;3 wks</span><div class="ri-label">Payback period — training hours recovered in time saved</div></div>
+</div>
+
+<!-- PPT SECTION -->
+<div id="ppts">
+<div class="ppt-intro">
+  <div class="ppt-intro-title">Training Slide Decks — What Each Department Is Taught</div>
+  <div class="ppt-intro-sub">Every module has its own focused presentation. Below is the slide plan for each department — what each slide covers, in order.</div>
+</div>
+
+<div class="section">
+  <div class="ppt-legend">
+    <div class="leg"><div class="leg-dot leg-dark"></div> Standard slide</div>
+    <div class="leg"><div class="leg-dot leg-live"></div> Live trainer demo</div>
+    <div class="leg"><div class="leg-dot leg-lab"></div> Hands-on exercise</div>
+    <div class="leg"><div class="leg-dot leg-crit"></div> Compliance — must not skip</div>
+  </div>
+
+  <!-- CONTENT PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">✍️</div>
+      <div><div class="ppt-dept-name">Content Team — 6 Module Decks</div><div class="ppt-dept-sub">10 hours · Slides focus on drafting, SEO, brand voice, repurposing, editing, Word</div></div>
+      <div class="ppt-dept-pill">10 hrs · 72 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">The 40% time saving — live proof</div><div class="slide-sub">Trainer writes a blog post in 3 minutes. Group sees the difference immediately.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 2</div><div class="slide-body"><div class="slide-title">The anatomy of a content prompt</div><div class="slide-sub">Role + Audience + Tone + Format + Length — the 5 ingredients</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 3</div><div class="slide-body"><div class="slide-title">Bad prompt vs good prompt</div><div class="slide-sub">Side-by-side. Group picks which is better and why.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 4 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Write a LinkedIn post — live exercise</div><div class="slide-sub">10 minutes. Everyone writes one. Two are read to the group.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 5</div><div class="slide-body"><div class="slide-title">How to improve AI output without starting over</div><div class="slide-sub">The iteration technique — refine, don't restart</div></div></div>
+      <div class="slide"><div class="slide-num">Module 2 · Slide 1</div><div class="slide-body"><div class="slide-title">AI-assisted SEO research</div><div class="slide-sub">Using AI to find keyword clusters and content gaps in minutes</div></div></div>
+      <div class="slide"><div class="slide-num live">Module 2 · Slide 2 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Research a topic + summarise in 90 seconds</div><div class="slide-sub">Trainer does it live. Group suggests the topic.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 2 · Slide 3 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Build a content brief with AI</div><div class="slide-sub">Each person builds a brief for a real article they have to write</div></div></div>
+      <div class="slide"><div class="slide-num">Module 3 · Slide 1</div><div class="slide-body"><div class="slide-title">Teaching AI your brand voice</div><div class="slide-sub">How to write a brand voice description that works as a prompt</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 3 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Write your team's brand voice prompt</div><div class="slide-sub">30 minutes. Group compares outputs. Best one adopted by team.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 4 · Slide 1</div><div class="slide-body"><div class="slide-title">Repurposing one piece into five formats</div><div class="slide-sub">Blog → email → LinkedIn → tweet thread → slide headline</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 5 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">The human edit rule</div><div class="slide-sub">AI output is always a draft. A human must review before anything is published. Always.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 2</div><div class="slide-body"><div class="slide-title">How to fact-check AI content quickly</div><div class="slide-sub">Three things to verify in every AI-written piece before it goes live</div></div></div>
+      <div class="slide"><div class="slide-num">Module 6 · Slide 1</div><div class="slide-body"><div class="slide-title">Using AI inside Microsoft Word</div><div class="slide-sub">Copilot in Word — drafting, summarising, reformatting within the document</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 6 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Build a 4-week content calendar with AI</div><div class="slide-sub">Capstone task. Each person presents their calendar to the group.</div></div></div>
+    </div>
+  </div>
+
+  <!-- ADMIN PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">🗂️</div>
+      <div><div class="ppt-dept-name">Admin Team — 6 Module Decks</div><div class="ppt-dept-sub">9 hours · Slides cover email, notes, documents, scheduling, vendors, compliance</div></div>
+      <div class="ppt-dept-pill">9 hrs · 66 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">30 emails sorted in 90 seconds</div><div class="slide-sub">Trainer demonstrates live with a sample inbox. Group sees the time difference.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 1 · Slide 2 · RULE</div><div class="slide-body slide-key"><div class="slide-title">What must never be pasted into AI</div><div class="slide-sub">Client names, passwords, contracts, personal data. Taught on day one, before any tool is used.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 3</div><div class="slide-body"><div class="slide-title">The 4-category email triage system</div><div class="slide-sub">Act today · Reply this week · FYI only · Archive</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 4 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Triage 15 sample emails with AI</div><div class="slide-sub">Group uses provided sample inbox. Compare triage choices. Discuss edge cases.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 2 · Slide 1</div><div class="slide-body"><div class="slide-title">Meeting notes in 5 minutes</div><div class="slide-sub">Paste rough notes → get structured summary with decisions and action items</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 2 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Format a real meeting transcript</div><div class="slide-sub">Each person formats a provided transcript. Time the difference vs doing it manually.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 3 · Slide 1</div><div class="slide-body"><div class="slide-title">Excel formulas in plain English</div><div class="slide-sub">Describe what you want. AI writes the formula. You copy, paste, test.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 3 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Build 2 working Excel formulas</div><div class="slide-sub">Everyone leaves with real working formulas they couldn't write before the session.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 4 · Slide 1</div><div class="slide-body"><div class="slide-title">Scheduling and calendar management</div><div class="slide-sub">AI-assisted meeting coordination and scheduling language templates</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 1</div><div class="slide-body"><div class="slide-title">Vendor comparison in minutes</div><div class="slide-sub">Paste 3 vendor proposals → get a structured comparison table with a recommendation</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 6 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Confidentiality scenario quiz</div><div class="slide-sub">8 real scenarios. Group votes: safe to use AI here, or not? Trainer explains each answer.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Final · LAB</div><div class="slide-body slide-key"><div class="slide-title">Capstone — one full week of tasks done with AI</div><div class="slide-sub">Each person tracks time saved vs usual. Presented at the final session.</div></div></div>
+    </div>
+  </div>
+
+  <!-- GRAPHICS PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">🎨</div>
+      <div><div class="ppt-dept-name">Graphics Team — 5 Module Decks</div><div class="ppt-dept-sub">8 hours · Slides cover prompting, Canva, Firefly, Midjourney, brand consistency</div></div>
+      <div class="ppt-dept-pill">8 hrs · 55 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">One bad prompt vs one great prompt — live</div><div class="slide-sub">Trainer generates two images live. Group sees why prompt quality determines output quality.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 2</div><div class="slide-body"><div class="slide-title">The 7-part visual prompt formula</div><div class="slide-sub">Subject · Style · Lighting · Mood · Camera angle · Colour palette · What to exclude</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 3</div><div class="slide-body"><div class="slide-title">Style language reference</div><div class="slide-sub">Editorial / cinematic / flat vector / product photography / illustration — with examples</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 4 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Write your first visual prompt</div><div class="slide-sub">30 minutes. Generate an image for a real brief. Compare quality with team.</div></div></div>
+      <div class="slide"><div class="slide-num live">Module 2 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Canva Magic Studio — full walkthrough</div><div class="slide-sub">Text-to-image, Magic Expand, Magic Resize — all shown live on screen</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 2 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Create a post in 3 formats from one headline</div><div class="slide-sub">Square, story, banner — using Magic Resize. Compare quality across formats.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 3 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">IP rules for commercial AI images</div><div class="slide-sub">Adobe Firefly is safe for all client work. Midjourney outputs need IP clearance. This is not optional.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 3 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Generate a brand-safe hero image in Firefly</div><div class="slide-sub">Must include brand colours, editorial style, no faces. Trainer reviews: does it look like it belongs on the website?</div></div></div>
+      <div class="slide"><div class="slide-num">Module 4 · Slide 1</div><div class="slide-body"><div class="slide-title">Midjourney parameters explained</div><div class="slide-sub">--ar (aspect ratio) · --style · --no (exclusions) · --v 6 — what each one does</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 4 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Midjourney gallery sprint</div><div class="slide-sub">Generate 4 thumbnail variants. Use reverse-prompt on an existing image. Gallery walk — team votes on best.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 1</div><div class="slide-body"><div class="slide-title">Keeping AI images on-brand</div><div class="slide-sub">Embedding hex codes, style words, and exclusions into a reusable brand prompt template</div></div></div>
+      <div class="slide"><div class="slide-num lab">Final · LAB</div><div class="slide-body slide-key"><div class="slide-title">Capstone — Visual Prompt Style Guide</div><div class="slide-sub">Each person builds a 1-page guide with 6 reusable brand-safe image prompts for the whole team to use.</div></div></div>
+    </div>
+  </div>
+
+  <!-- HR PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">🤝</div>
+      <div><div class="ppt-dept-name">HR Team — 6 Module Decks</div><div class="ppt-dept-sub">10 hours · Compliance is taught before any other module. No exceptions.</div></div>
+      <div class="ppt-dept-pill">10 hrs · 72 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num crit">Compliance First · RULE</div><div class="slide-body slide-key"><div class="slide-title">The one rule — taught before everything else</div><div class="slide-sub">AI advises. Humans decide. In hiring, performance, and people decisions, a human is always accountable.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Compliance · Slide 2 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Protected characteristics and AI bias</div><div class="slide-sub">Age, gender, race, disability, religion — how AI can inadvertently screen for these, and how we prevent it.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Compliance · Slide 3 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Data Protection Act and candidate data</div><div class="slide-sub">What candidate information must never be entered into an AI system. Legal requirements explained plainly.</div></div></div>
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Job description bias spotting — live</div><div class="slide-sub">Trainer pastes a real JD. Group spots the biased language. AI rewrites it. Group compares.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 2</div><div class="slide-body"><div class="slide-title">Writing inclusive job descriptions with AI</div><div class="slide-sub">Skills-based language, removing unnecessary credentials, welcoming broader candidate pools</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 3 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Rewrite a real job description</div><div class="slide-sub">Each person rewrites one of their actual open roles. Before and after shown to group.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 2 · Slide 1</div><div class="slide-body"><div class="slide-title">AI-assisted resume screening</div><div class="slide-sub">How to use AI to create a structured shortlist — and when human judgement must take over</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 3 · Slide 1 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Build an interview scorecard with AI</div><div class="slide-sub">6 structured questions, follow-up probes, and a 1 to 5 scoring rubric — generated and reviewed in the session</div></div></div>
+      <div class="slide"><div class="slide-num">Module 4 · Slide 1</div><div class="slide-body"><div class="slide-title">Onboarding automation</div><div class="slide-sub">Welcome email sequences, first-week checklists, FAQ documents — generated with AI, reviewed by HR</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 1</div><div class="slide-body"><div class="slide-title">Performance reviews and policy writing</div><div class="slide-sub">AI as a drafting assistant — structured summaries from manager notes, policy language templates</div></div></div>
+      <div class="slide"><div class="slide-num lab">Final · LAB</div><div class="slide-body slide-key"><div class="slide-title">Capstone — end-to-end hiring flow</div><div class="slide-sub">One real open role, AI-assisted from JD to interview pack. Presented and reviewed with the group.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Final · Compliance Quiz · RULE</div><div class="slide-body slide-key"><div class="slide-title">Compliance scenario quiz</div><div class="slide-sub">8 real hiring scenarios. Group votes: safe to use AI here, or not? No one completes the programme without passing.</div></div></div>
+    </div>
+  </div>
+
+  <!-- TESTING PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">🧪</div>
+      <div><div class="ppt-dept-name">Testing Team — 6 Module Decks</div><div class="ppt-dept-sub">11 hours · Technical setup done during training, not after. Everyone leaves with working tools.</div></div>
+      <div class="ppt-dept-pill">11 hrs · 78 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Generate a test matrix in 3 minutes</div><div class="slide-sub">Trainer takes a user story and generates a full test matrix live. Group suggests edge cases to add.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 2</div><div class="slide-body"><div class="slide-title">What AI adds to test case writing</div><div class="slide-sub">Happy path + edge cases + error cases + security checks — all generated from one user story</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 3 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Write a test matrix for a real feature</div><div class="slide-sub">Each person uses a current user story from their actual work. Test matrix generated and reviewed.</div></div></div>
+      <div class="slide"><div class="slide-num live">Module 2 · Slide 1 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Playwright MCP — install and first test</div><div class="slide-sub">Trainer installs and configures Playwright MCP live. Group follows along on their own machines.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 2 · Slide 2</div><div class="slide-body"><div class="slide-title">From user story to Playwright test code</div><div class="slide-sub">How to prompt AI to write working browser test code — and how to verify it actually works</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 2 · Slide 3 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Write and run a Playwright test</div><div class="slide-sub">Each person writes a login test with AI assistance. Run it. Fix what breaks. Note what AI got wrong.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 3 · Slide 1</div><div class="slide-body"><div class="slide-title">Self-healing tests</div><div class="slide-sub">When a UI changes, how AI identifies new locators and why a human still reviews every change</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 3 · Slide 2 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Never auto-merge AI test changes</div><div class="slide-sub">Every AI-generated or AI-healed test must be reviewed by a human engineer before merging. Always.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 4 · Slide 1 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Bug diagnosis from a real error log</div><div class="slide-sub">Paste a CI failure log into AI. Get root cause, line number, and 3 possible fixes. Compare to manual diagnosis.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 1</div><div class="slide-body"><div class="slide-title">CI pipeline integration</div><div class="slide-sub">AI-generated test summaries in pull requests. Automatic test triage after a failed build.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 6 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Where AI testing goes wrong</div><div class="slide-sub">Trainer shows 4 AI-generated tests that pass but are incorrect. Group must find the bugs. Critical session.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Final · LAB</div><div class="slide-body slide-key"><div class="slide-title">Capstone — full feature test suite</div><div class="slide-sub">One real feature, AI-assisted test suite, human-reviewed. Presented to group with time comparison vs manual.</div></div></div>
+    </div>
+  </div>
+
+  <!-- DEV PPT -->
+  <div class="ppt-dept">
+    <div class="ppt-dept-head">
+      <div class="ppt-dept-emoji">⌨️</div>
+      <div><div class="ppt-dept-name">Development Team — 6 Module Decks</div><div class="ppt-dept-sub">12 hours · Privacy settings and safe configuration are set up before any AI coding begins</div></div>
+      <div class="ppt-dept-pill">12 hrs · 84 slides total</div>
+    </div>
+    <div class="slides-grid">
+      <div class="slide"><div class="slide-num crit">Day 1 · First Slide · RULE</div><div class="slide-body slide-key"><div class="slide-title">Privacy settings opt-out — done now</div><div class="slide-sub">Every developer opts out of AI training data sharing before writing a single line of AI-assisted code.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 1 · Slide 1</div><div class="slide-body"><div class="slide-title">What is CLAUDE.md and why it matters</div><div class="slide-sub">The file that tells AI about your project — tech stack, conventions, what to never do</div></div></div>
+      <div class="slide"><div class="slide-num live">Module 1 · Slide 2 · LIVE</div><div class="slide-body slide-key"><div class="slide-title">Build a CLAUDE.md for a real repo — live</div><div class="slide-sub">Trainer builds one on screen. Group then builds one for their own project.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 1 · Slide 3 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Your CLAUDE.md — built and committed</div><div class="slide-sub">Every developer leaves with a working CLAUDE.md committed to their project. This is the lab exit ticket.</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 2 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">The deny-list — committed before any agent runs</div><div class="slide-sub">Blocking dangerous commands (delete, force push) in configuration before AI is given any autonomy.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 2 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Configure and test the deny-list</div><div class="slide-sub">Each developer sets up blocking rules and tests them. If the block does not work, they fix it before moving on.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 3 · Slide 1</div><div class="slide-body"><div class="slide-title">The AI-assisted workflow loop</div><div class="slide-sub">GitHub issue → AI plan → AI code → human review → tests → pull request → merge</div></div></div>
+      <div class="slide"><div class="slide-num lab">Module 3 · Slide 2 · LAB</div><div class="slide-body slide-key"><div class="slide-title">Ship a real feature using the workflow loop</div><div class="slide-sub">Start from a real GitHub issue. Complete the full loop. Track time vs the manual approach.</div></div></div>
+      <div class="slide"><div class="slide-num">Module 4 · Slide 1</div><div class="slide-body"><div class="slide-title">Running parallel AI agents safely</div><div class="slide-sub">Two AI sessions on two features at once — how to prevent conflicts and merge outputs correctly</div></div></div>
+      <div class="slide"><div class="slide-num">Module 5 · Slide 1</div><div class="slide-body"><div class="slide-title">Headless and CI integration</div><div class="slide-sub">AI-assisted automated pipelines — code generation, test writing, and deployment checks</div></div></div>
+      <div class="slide"><div class="slide-num crit">Module 6 · Slide 1 · RULE</div><div class="slide-body slide-key"><div class="slide-title">Where AI coding goes wrong</div><div class="slide-sub">Hallucinated APIs, code that looks right but is not, security gaps. Trainer shows real examples. Group must spot the errors.</div></div></div>
+      <div class="slide"><div class="slide-num lab">Final · LAB</div><div class="slide-body slide-key"><div class="slide-title">Capstone — AI-assisted feature to staging</div><div class="slide-sub">Complete feature shipped to a staging environment using AI throughout. Time recorded and compared to usual speed.</div></div></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- 8-WEEK SCHEDULE -->
+<div id="schedule" class="alt">
+<div class="section">
+  <span class="sec-label">The 8-week plan</span>
+  <h2 class="sec-title">What happens each fortnight. No surprises, no disruption.</h2>
+  <p class="sec-desc">Departments with the fastest visible results go first. By week 3, Content, Admin, and Graphics teams are already saving time — which builds momentum before the technical departments begin.</p>
+  <hr class="rule"/>
+  <div class="tl">
+    <div class="tw">
+      <div class="tw-head">Weeks 1 and 2</div>
+      <div class="tw-body">
+        <div class="tw-item"><div class="tw-dept">✍️ Content</div><div class="tw-task">Drafting, SEO, brand voice modules</div></div>
+        <div class="tw-item"><div class="tw-dept">🗂️ Admin</div><div class="tw-task">Tool orientation and email triage</div></div>
+        <div class="tw-item"><div class="tw-dept">🎨 Graphics</div><div class="tw-task">Prompt writing and Canva modules</div></div>
+        <div class="tw-item"><div class="tw-dept">🤝 HR</div><div class="tw-task">Compliance and legal rules — taught first before all else</div></div>
+      </div>
+    </div>
+    <div class="tw">
+      <div class="tw-head">Weeks 3 and 4</div>
+      <div class="tw-body">
+        <div class="tw-item"><div class="tw-dept">✍️ Content</div><div class="tw-task">Final modules and quiz <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">🗂️ Admin</div><div class="tw-task">Documents, scheduling, confidentiality <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">🎨 Graphics</div><div class="tw-task">Firefly, Midjourney, brand consistency <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">🧪 Testing</div><div class="tw-task">Test case generation and automation tools begin</div></div>
+      </div>
+    </div>
+    <div class="tw">
+      <div class="tw-head">Weeks 5 and 6</div>
+      <div class="tw-body">
+        <div class="tw-item"><div class="tw-dept">🤝 HR</div><div class="tw-task">Job descriptions, interviews, onboarding, reviews <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">🧪 Testing</div><div class="tw-task">Automation, self-healing tests, CI integration</div></div>
+        <div class="tw-item"><div class="tw-dept">⌨️ Dev</div><div class="tw-task">Privacy setup, AI configuration, workflow training begins</div></div>
+      </div>
+    </div>
+    <div class="tw">
+      <div class="tw-head">Weeks 7 and 8</div>
+      <div class="tw-body">
+        <div class="tw-item"><div class="tw-dept">🧪 Testing</div><div class="tw-task">Final modules <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">⌨️ Dev</div><div class="tw-task">Parallel agents, CI, capstone project <span class="done">COMPLETE</span></div></div>
+        <div class="tw-item"><div class="tw-dept">🏁 All teams</div><div class="tw-task">Champions session. Results shared. KPIs reviewed.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ROI -->
+<div id="roi">
+<div class="section">
+  <span class="sec-label">The business case</span>
+  <h2 class="sec-title">What this programme delivers in measurable terms.</h2>
+  <p class="sec-desc">Every figure is drawn from published research — McKinsey, BCG, Deloitte, IDC, PwC, Salesforce, and IBM — all covering 2025 to 2026 enterprise AI training programmes.</p>
+  <hr class="rule"/>
+  <table class="t">
+    <thead><tr><th>What we measure</th><th>Starting point</th><th>After training</th><th>Research source</th></tr></thead>
+    <tbody>
+      <tr><td>Task productivity</td><td>Current baseline</td><td><span class="badge bg">+40% across all trained teams</span></td><td>McKinsey Global AI Survey, 2025</td></tr>
+      <tr><td>Return on training investment</td><td>Hours spent in training</td><td><span class="badge bg">£3.70 returned per £1 invested</span></td><td>IDC and BCG, 2026</td></tr>
+      <tr><td>Finance team reporting cycle</td><td>Full reporting cycle time</td><td><span class="badge bg">Reporting time cut by one third</span></td><td>Deloitte Enterprise AI, 2026</td></tr>
+      <tr><td>Staff confidence with AI</td><td>Experimenting without guidance</td><td><span class="badge bg">71% feel genuinely capable</span></td><td>Deloitte, 2026</td></tr>
+      <tr><td>Unapproved AI tool use</td><td>55% using tools without policy</td><td><span class="badge bg">Eliminated — approved tools and clear policy</span></td><td>Salesforce, 2025</td></tr>
+      <tr><td>Legal and data risk</td><td>Staff making their own decisions</td><td><span class="badge bg">Compliance taught before any AI access</span></td><td>IBM Cost of Breach, 2025</td></tr>
+      <tr><td>Proficiency vs self-taught users</td><td>Self-taught, inconsistent results</td><td><span class="badge bg">2.7× more effective with formal training</span></td><td>IDC, 2026</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- APPROVAL -->
+<div id="approval" class="alt">
+<div class="section">
+  <span class="sec-label">Management decision</span>
+  <h2 class="sec-title">What this programme delivers for the organisation.</h2>
+  <p class="sec-desc">A summary of every gain this training programme brings — across productivity, compliance, capability, and competitive position.</p>
+  <hr class="rule"/>
+
+  <div class="approve-grid">
+    <div class="acard">
+      <div class="acard-title">📈 Productivity and output</div>
+      <ul class="acard-list">
+        <li>All 6 departments gain measurable productivity gains within 8 weeks</li>
+        <li>Each trained person saves 5 to 12 hours every week — permanently</li>
+        <li>Content volume doubles without adding headcount</li>
+        <li>Design turnaround becomes 4 times faster per asset</li>
+        <li>Developers ship features significantly faster with fewer errors</li>
+        <li>Testing covers more ground with the same team size</li>
+      </ul>
+    </div>
+    <div class="acard">
+      <div class="acard-title">🛡️ Safety, compliance and risk</div>
+      <ul class="acard-list">
+        <li>All staff know exactly what data must never go into an AI tool</li>
+        <li>Unapproved AI tool use — shadow AI — is eliminated through clear policy</li>
+        <li>HR team trained on bias, protected characteristics, and Data Protection Act before any AI hiring tool is used</li>
+        <li>Development team configures safe permissions before writing a single line of AI-assisted code</li>
+        <li>Every compliance module is taught first, before any practical tool access</li>
+      </ul>
+    </div>
+    <div class="acard">
+      <div class="acard-title">💷 Financial return</div>
+      <ul class="acard-list">
+        <li>£3.70 returned for every £1 invested in structured AI training</li>
+        <li>Full training investment recovered within 3 weeks of programme completion</li>
+        <li>No additional headcount needed to grow output capacity</li>
+        <li>Finance reporting cycles cut by one third</li>
+        <li>Hiring cycles shorter — same HR team, faster time to filled role</li>
+      </ul>
+    </div>
+    <div class="acard">
+      <div class="acard-title">🏆 Capability and competitive position</div>
+      <ul class="acard-list">
+        <li>Organisation builds a durable AI capability that improves with use</li>
+        <li>71% of trained staff report feeling genuinely capable — not just trained</li>
+        <li>AI Champions identified in each department to sustain and spread knowledge</li>
+        <li>Structured training delivers 2.7 times more proficiency than self-taught approaches</li>
+        <li>Organisation positioned ahead of competitors who have not yet invested in structured training</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="approval">
+    <div class="approval-title">We are ready to begin Week 1.</div>
+    <p class="approval-sub">No operations disruption. No team loses more than 2 hours in any single week. Compliance built in from day one. First measurable results visible within 3 weeks of each department completing training.</p>
+    <span class="approval-btn">Approved — begin the 1XL AI University programme</span>
+    <div class="approval-note">Prepared by the AI Training Lead · July 2026 · Confidential</div>
+  </div>
+</div>
+</div>
+
+<!-- ABBREVIATIONS -->
+<div id="abbr">
+<div class="section">
+  <span class="sec-label">Reference</span>
+  <h2 class="sec-title">All abbreviations — full forms</h2>
+  <hr class="rule"/>
+  <div class="abbr-grid">
+    <div class="abbr-card">
+      <div class="abbr-title">Artificial Intelligence and Technology</div>
+      <table class="at">
+        <tr><td>AI</td><td>Artificial Intelligence</td></tr>
+        <tr><td>ML</td><td>Machine Learning</td></tr>
+        <tr><td>LLM</td><td>Large Language Model</td></tr>
+        <tr><td>GenAI</td><td>Generative Artificial Intelligence</td></tr>
+        <tr><td>GPT</td><td>Generative Pre-trained Transformer</td></tr>
+        <tr><td>NLP</td><td>Natural Language Processing</td></tr>
+        <tr><td>RAG</td><td>Retrieval Augmented Generation</td></tr>
+        <tr><td>MCP</td><td>Model Context Protocol</td></tr>
+        <tr><td>API</td><td>Application Programming Interface</td></tr>
+        <tr><td>RPA</td><td>Robotic Process Automation</td></tr>
+        <tr><td>MLOps</td><td>Machine Learning Operations</td></tr>
+        <tr><td>CI / CD</td><td>Continuous Integration / Continuous Deployment</td></tr>
+      </table>
+    </div>
+    <div class="abbr-card">
+      <div class="abbr-title">Development, Security and Compliance</div>
+      <table class="at">
+        <tr><td>IDE</td><td>Integrated Development Environment</td></tr>
+        <tr><td>SDLC</td><td>Software Development Life Cycle</td></tr>
+        <tr><td>PR</td><td>Pull Request</td></tr>
+        <tr><td>SAST</td><td>Static Application Security Testing</td></tr>
+        <tr><td>GDPR</td><td>General Data Protection Regulation</td></tr>
+        <tr><td>PII</td><td>Personally Identifiable Information</td></tr>
+        <tr><td>IP</td><td>Intellectual Property</td></tr>
+        <tr><td>XSS</td><td>Cross-Site Scripting</td></tr>
+        <tr><td>HTML</td><td>HyperText Markup Language</td></tr>
+        <tr><td>SQL</td><td>Structured Query Language</td></tr>
+        <tr><td>URL</td><td>Uniform Resource Locator</td></tr>
+        <tr><td>CDN</td><td>Content Delivery Network</td></tr>
+      </table>
+    </div>
+    <div class="abbr-card">
+      <div class="abbr-title">Business, HR, Marketing and Organisations</div>
+      <table class="at">
+        <tr><td>HR</td><td>Human Resources</td></tr>
+        <tr><td>L&amp;D</td><td>Learning and Development</td></tr>
+        <tr><td>JD</td><td>Job Description</td></tr>
+        <tr><td>KPI</td><td>Key Performance Indicator</td></tr>
+        <tr><td>ROI</td><td>Return on Investment</td></tr>
+        <tr><td>SEO</td><td>Search Engine Optimisation</td></tr>
+        <tr><td>CTA</td><td>Call to Action</td></tr>
+        <tr><td>DEI</td><td>Diversity, Equity and Inclusion</td></tr>
+        <tr><td>SMART</td><td>Specific, Measurable, Achievable, Relevant, Time-bound</td></tr>
+        <tr><td>BCG</td><td>Boston Consulting Group</td></tr>
+        <tr><td>IDC</td><td>International Data Corporation</td></tr>
+        <tr><td>PwC</td><td>PricewaterhouseCoopers</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><strong>1XL AI University — Management Presentation</strong><br>Prepared July 2026 · Confidential · For internal management approval</div>
+  <div style="text-align:right">Sources: McKinsey 2025 · BCG 2026 · Deloitte 2026 · IDC 2026 · PwC 2025 · Salesforce 2025 · IBM 2025</div>
+</footer>
+
+</body>
+</html>
